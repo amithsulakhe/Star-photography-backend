@@ -19,7 +19,9 @@ app.use(
 );
 app.use(morgan("dev"));
 app.use(express.json({ limit: "32kb" }));
-
+app.get("/", (req, res) => {
+  res.send("Star Photography API is running");
+});
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, service: "star-photography" });
 });
