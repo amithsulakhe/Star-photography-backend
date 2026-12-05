@@ -20,31 +20,7 @@ app.use(
 app.use(morgan("dev"));
 app.use(express.json({ limit: "32kb" }));
 app.get("/", (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Star Photography</title>
-        <style>
-          body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            font-family: Georgia, "Times New Roman", serif;
-            background: #111;
-            color: #f6f1e7;
-          }
-          h1 { font-weight: 400; font-size: 2.4rem; }
-        </style>
-      </head>
-      <body>
-        <h1>Anwanti didi 😊</h1>
-      </body>
-    </html>
-  `);
+  res.json({ message: "Star Photography API" });
 });
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, service: "star-photography" });
