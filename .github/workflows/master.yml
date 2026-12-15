@@ -27,8 +27,29 @@ jobs:
       - name: Deploy and Restart Backend
         run: |
           ssh $AWS_USER@$AWS_HOST << 'EOF'
-          cd /home/ubuntu/Star-photography-backend
-          git pull origin master
-          npm ci
-          pm2 reload star-photography-backend --update-env
+            set -e
+
+            # Load NVM
+            export NVM_DIR="/home/ubuntu/.nvm"
+            source "$NVM_DIR/nvm.sh"
+
+            # Select Node version
+            nvm use 23.11.1
+
+            # Navigate to backend
+            cd /home/ubuntu/Star-photography-backend
+
+            # Pull latest code
+            git pull origin master
+
+            # Install dependencies
+            npm ci
+
+            # Reload PM2 process
+            pm2 reload star-photography-backend --update-env
+
+            # Save PM2 process list
+            pm2 save
+
+            echo "Backend deployed successfully!"
           EOF
